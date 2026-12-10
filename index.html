@@ -5,9 +5,228 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="HNDat">
 <meta property="og:description" content="Trang giới thiệu cá nhân của HNDat">
-<link rel="stylesheet" href="../style.css"> 
+<link rel="stylesheet" href="style.css"> 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <title>HNDat</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background-image: url(../Sad\ Tom\ Holland\ GIF\ by\ Spider-Man.gif);
+  background-repeat: no-repeat;
+  background-size: cover;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  overflow-x:hidden;
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(rgba(6,6,11,.55),rgba(6,6,11,.8));
+    z-index:0
+}
+#enter{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,6,11,.92);backdrop-filter:blur(14px);cursor:pointer;transition:opacity .6s,visibility .6s;font-size:18px;letter-spacing:.12em;color:#cfd6ff}
+#enter span{animation:pulse 2s ease-in-out infinite}
+#enter.hide{opacity:0;visibility:hidden}
+@keyframes pulse{50%{opacity:.35}}
+.card{
+    position:relative;
+    z-index:1;
+    width:min(100%,440px);
+    background:rgba(10,10,18,.62);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+    opacity:0;
+    transform:translateY(16px) scale(.98);
+    transition:opacity .8s .2s,transform .8s .2s
+}
+.card.show{
+    opacity:1;
+    transform:none
+}
+.banner{
+    height:150px;
+    width:100%;
+    object-fit:cover;
+    display:block;
+    background:#111
+}
+.top{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:-52px;
+    padding:0 20px
+}
+.av{
+    position:relative;
+    width:104px;
+    height:104px
+}
+.av img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    object-position:60% 35%;
+    border:4px solid #0b0b14;
+    display:block
+}
+.av::after{
+    content:"♥ ♥";
+    position:absolute;
+    top:-10px;left:50%;
+    transform:translateX(-50%);
+    font-size:14px;color:#ff6fa5;
+    letter-spacing:34px;
+    text-shadow:0 0 8px #ff3d83;
+    padding-left:34px;
+    pointer-events:none
+}
+.name{
+    margin-top:10px;
+    font-size:22px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:8px
+}
+.name img{
+    width:22px;
+    height:22px;
+    border-radius:6px;
+    object-fit:cover
+}
+.socials{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+    flex-wrap:wrap;
+    justify-content:center
+}
+.socials a{
+    color:#fff;
+    text-decoration:none;
+    font-size:13px;
+    padding:7px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    transition:.2s
+}
+.socials a:hover{
+    background:rgba(255,255,255,.16);
+    transform:translateY(-2px)
+}
+.views{
+    margin-top:10px;
+    font-size:12px;
+    color:#9aa3c7
+}
+
+.player{
+    margin:18px 16px 16px;
+    padding:14px;
+    border-radius:14px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08)
+}
+.t{
+    font-size:14px;
+    font-weight:600;
+    line-height:1.3
+}
+.a{
+    font-size:12px;
+    color:#9aa3c7;
+    margin-top:2px
+}
+.err{
+    font-size:11px;
+    color:#ff85a1;
+    margin-top:4px;
+    min-height:14px
+}
+.ctrl{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:8px
+}
+#play{width:38px;
+    height:38px;
+    border-radius:50%;
+    border:0;
+    background:#fff;
+    color:#06060b;
+    font-size:15px;
+    cursor:pointer;flex:none
+}
+.bar{
+    flex:1;display:flex;
+    flex-direction:column;
+    gap:3px
+}
+.times{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:#9aa3c7;
+}
+input[type=range]{
+    -webkit-appearance:none;
+    appearance:none
+    ;width:100%;
+    height:4px;
+    border-radius:4px;
+    background:rgba(255,255,255,.2);
+    outline:0;cursor:pointer
+}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+#vol{
+    width:70px;flex:none
+}
+
+#lyrics{
+  position:relative;
+  height:150px;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+  padding:52px 0; 
+  margin-top:12px;
+  text-align:center;
+  mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);
+  -webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);
+  scrollbar-width:none;
+}
+#lyrics::-webkit-scrollbar{
+    display:none
+}
+#lyrics p{
+  padding:6px 10px;
+  font-size:14px;
+  line-height:1.4;
+  color:rgba(255,255,255,.42);
+  transform:scale(.96);
+  transition:color .25s ease, text-shadow .25s ease, transform .25s ease;
+  cursor:pointer;
+}
+#lyrics p.on{
+  color:#fff;
+  font-weight:700;
+  transform:scale(1.04);
+  text-shadow:0 0 14px rgba(120,160,255,.85);
+}
+</style>
 </head>
 <body>
 
@@ -41,6 +260,200 @@
     <div id="lyrics"></div>
   </section>
 </main>
-<script src="../java.js" defer></script>
+<script>
+  const TRACK = {
+  src: "LAVIEM.mp3",
+  title: "Rồi cũng ổn thôi (LAVIEM)",
+  artist: "HNDat Profile",
+  offset: 0, // Dương (+): chữ chạy chậm lại; Âm (-): chữ chạy nhanh hơn (đơn vị: giây)
+  lrc: `[00:00.00]♪♪♪
+[00:14.00]Trái tim anh chẳng còn cần thiết nữa
+[00:16.00]Nói chi đến đây cũng thừa
+[00:18.00]Rượu vang pha với cơm mưa
+[00:20.50]Hàng trăm lý do cũng chẳng thể cứu vãn
+[00:23.00]Biết sao hết cho vừa
+[00:24.50]Lòng nhau mới thấu đây em 💔
+[00:27.00]Dệt hàng triệu vết thương
+[00:28.50]Tự vùi mình trước gương
+[00:30.50]Nhìn một người đã từng thương sao nay xa lạ đến bất thường (Oh)
+[00:33.50]Cố gắng cũng chỉ bằng không, nước mắt ngược dòng
+[00:37.50]Chảy ngược tận sâu bên trong nghẹn đắng nơi lồng ngực
+[00:41.50]Ta chia tay (Ta), vì sao em ơi? (Vì sao, nói đi?)😣
+[00:44.00]Điều này anh muốn hỏi lâu rồi (Điều thật lòng anh muốn nói)
+[00:46.50]Những khung trời kỷ niệm vỡ đôi
+[00:50.00]Có phải vì một câu anh đã lỡ lời? (CAPTAIN BOY bay tới đây, yeah)
+[00:54.00]Sau đêm nay (Sau đêm nay), tự ta cho ta (Tự ta cho ta)
+[00:57.00]Em và anh một đoạn kết mới
+[01:00.01]Dù rằng mình còn yêu nhau rất nhiều đấy
+[01:01.00]Nhưng để ở lại thì anh nghĩ là không
+[01:06.50]Và sau những cảm xúc nhất thời
+[01:11.00]Người bên em giờ này chẳng còn là anh
+[01:14.00]Gửi lại quá khứ cung đàn đã vỡ
+[01:17.00]Vì những vấn vương ấy chưa kịp thành lời
+[01:20.00]Trái tim anh chẳng còn cần thiết nữa, nói chi đến anh cũng thừa
+[01:24.00]Rượu vang pha với cơn mưa
+[01:26.50]Hàng trăm lý do cũng chẳng thể cứu vãn
+[01:28.50]Biết sao hết cho vừa lòng nhau mới thấu đây em
+[01:33.00]Dệt hàng triệu vết thương (Thương), tự vùi mình trước gương (Gương)
+[01:36.50]Nhìn một người đã từng thương sao nay xa lạ đến bất thường
+[01:40.00]Cố gắng cũng chỉ bằng không, nước mắt ngược dòng
+[01:44.50]Chảy ngược tận sâu bên trong nghẹn đắng nơi lồng ngực
+[01:46.50]♪♪♪`
+};
+
+const $ = id => document.getElementById(id);
+const au = new Audio(TRACK.src);
+au.preload = "auto";
+au.loop = true;
+au.volume = 0.7;
+
+let lines = [], idx = -1, synced = false, userScrolling = false, scrollTimer = null, rafId = null;
+const fmt = s => isFinite(s) ? Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0") : "0:00";
+
+$("title").textContent = TRACK.title;
+$("artist").textContent = TRACK.artist;
+
+/* lượt xem */
+try {
+  const n = (+localStorage.getItem("hn_views") || 0) + 1;
+  localStorage.setItem("hn_views", n);
+  $("views").textContent = n;
+} catch(e){}
+
+au.onerror = () => {
+  $("err").textContent = "Không tải được nhạc (" + TRACK.src + ")";
+};
+au.oncanplay = () => {
+  $("err").textContent = "";
+};
+
+function startLoop(){
+  stopLoop();
+  const tick = () => {
+    syncLyrics();
+    if (!au.paused) rafId = requestAnimationFrame(tick);
+  };
+  rafId = requestAnimationFrame(tick);
+}
+
+function stopLoop(){
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+}
+
+/* click vào màn hình -> mở card & tự động phát nhạc */
+$("enter").onclick = () => {
+  $("enter").classList.add("hide");
+  $("card").classList.add("show");
+  au.play().catch(() => {
+    $("err").textContent = "Nhấn ▶ để bắt đầu phát nhạc";
+  });
+};
+
+/* điều khiển phát nhạc */
+$("play").onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
+au.onplay = () => {
+  $("play").textContent = "⏸";
+  startLoop();
+};
+au.onpause = () => {
+  $("play").textContent = "▶";
+  stopLoop();
+  syncLyrics();
+};
+au.onloadedmetadata = () => $("dur").textContent = fmt(au.duration);
+$("seek").oninput = e => { if (au.duration) au.currentTime = e.target.value / 1000 * au.duration; };
+$("vol").oninput = e => au.volume = e.target.value / 100;
+
+/* tạm nhường khi người dùng tự cuộn khung lyric */
+const pauseAutoScroll = () => {
+  userScrolling = true;
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => {
+    userScrolling = false;
+    idx = -1;
+    syncLyrics();
+  }, 2500);
+};
+$("lyrics").addEventListener("wheel", pauseAutoScroll, { passive: true });
+$("lyrics").addEventListener("touchmove", pauseAutoScroll, { passive: true });
+
+/* hiển thị & chạy lyric */
+function loadLrc(text){
+  const out = [], re = /\[(\d+):(\d+(?:\.\d+)?)\]/g;
+  synced = false;
+  text.split(/\r?\n/).forEach(raw => {
+    const stamps = [...raw.matchAll(re)];
+    const txt = raw.replace(re, "").trim();
+    if (stamps.length){
+      synced = true;
+      stamps.forEach(m => out.push({ t: (+m[1])*60 + parseFloat(m[2]), s: txt }));
+    } else if (txt && !/^\[[a-z]+:/i.test(txt)) {
+      out.push({ t: null, s: txt });
+    }
+  });
+  if (synced) out.sort((a,b) => a.t - b.t);
+  lines = out;
+  idx = -1;
+  const box = $("lyrics");
+  box.innerHTML = "";
+  lines.forEach(l => {
+    const p = document.createElement("p");
+    p.textContent = l.s || "♪";
+    if (synced && l.t !== null) {
+      p.onclick = () => {
+        userScrolling = false;
+        au.currentTime = l.t;
+        if (au.paused) au.play().catch(() => {});
+        else { idx = -1; syncLyrics(); }
+      };
+    }
+    box.appendChild(p);
+  });
+}
+loadLrc(TRACK.lrc);
+
+function scrollToLine(index){
+  const box = $("lyrics");
+  const ps = box.children;
+  if (index < 0 || !ps[index]) {
+    box.scrollTop = 0;
+    return;
+  }
+  const p = ps[index];
+  const centerOffset = p.offsetTop + p.clientHeight / 2 - box.clientHeight / 2;
+  box.scrollTop = Math.max(0, centerOffset);
+}
+
+function syncLyrics(){
+  const cur = au.currentTime;
+  $("cur").textContent = fmt(cur);
+  if (au.duration) $("seek").value = cur / au.duration * 1000;
+  if (!synced || !lines.length) return;
+
+  const tNow = cur + (TRACK.offset || 0);
+  let i = -1;
+  for (let k = 0; k < lines.length; k++){
+    if (lines[k].t <= tNow + 0.05) i = k;
+    else break;
+  }
+  if (i === idx) return;
+  idx = i;
+
+  const box = $("lyrics");
+  const ps = box.children;
+  for (let k = 0; k < ps.length; k++) ps[k].classList.toggle("on", k === i);
+
+  if (!userScrolling) {
+    scrollToLine(i);
+  }
+}
+
+au.addEventListener("seeking", () => { idx = -1; });
+au.addEventListener("seeked", () => { idx = -1; syncLyrics(); });
+au.addEventListener("timeupdate", syncLyrics);
+</script>
 </body>
 </html>
